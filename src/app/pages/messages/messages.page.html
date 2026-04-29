@@ -1,0 +1,50 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="messages-toolbar">
+    <ion-title class="messages-title">Messages</ion-title>
+    <ion-icon name="create-outline" slot="end" class="compose-icon"></ion-icon>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="messages-content">
+  <ion-list class="conversations-list" lines="none">
+
+    <ion-item
+      *ngFor="let convo of conversations"
+      class="convo-item"
+      button="true"
+      detail="false">
+
+      <!-- Avatar -->
+      <div slot="start" class="avatar-wrap">
+        <ng-container *ngIf="!convo.isSystem; else systemAvatar">
+          <!-- User avatar: place images in assets/images/ -->
+          <img [src]="convo.avatar" class="user-avatar" [alt]="convo.name" />
+          <span *ngIf="convo.unread === 0" class="online-dot"></span>
+        </ng-container>
+        <ng-template #systemAvatar>
+          <div class="system-avatar">
+            <ion-icon name="home-outline"></ion-icon>
+          </div>
+        </ng-template>
+      </div>
+
+      <!-- Content -->
+      <ion-label class="convo-label">
+        <div class="convo-top">
+          <span class="convo-name">{{ convo.name }}</span>
+          <span class="convo-time">{{ convo.time }}</span>
+        </div>
+        <div class="convo-bottom">
+          <span class="convo-message" [class.unread-msg]="convo.unread > 0">
+            {{ convo.message }}
+          </span>
+          <ion-badge *ngIf="convo.unread > 0" class="unread-badge">
+            {{ convo.unread }}
+          </ion-badge>
+        </div>
+      </ion-label>
+
+    </ion-item>
+
+  </ion-list>
+</ion-content>

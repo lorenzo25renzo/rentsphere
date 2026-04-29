@@ -1,0 +1,49 @@
+<ion-content class="home-content">
+
+  <!-- Header Banner with Logo -->
+  <div class="home-header">
+    <div class="logo-area">
+      <!-- Place your logo image at assets/images/logo-white.png -->
+      <img src="assets/images/logo-white.png" alt="RentSphere Logo" class="logo-img" />
+      <span class="logo-text">RentSphere</span>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-container">
+    <ion-searchbar
+      placeholder="Search location, property..."
+      class="rs-searchbar"
+      animated="true">
+    </ion-searchbar>
+  </div>
+
+  <!-- Section Title -->
+  <div class="section-header">
+    <h2 class="section-title">Available Rentals</h2>
+    <span class="see-all">See All</span>
+  </div>
+
+  <!-- Property Grid -->
+  <ion-grid class="property-grid">
+    <ion-row>
+      <ion-col size="6" *ngFor="let property of properties">
+        <ion-card class="property-card" [routerLink]="['/property-detail']">
+          <!-- Property image: place images in assets/images/ -->
+          <img [src]="property.image" class="property-img" [alt]="property.title" />
+          <ion-card-content class="property-info">
+            <p class="property-title">{{ property.title }}</p>
+            <div class="property-meta">
+              <span class="property-price">{{ property.price }}</span>
+              <span class="property-location">
+                <ion-icon name="location-outline"></ion-icon>
+                {{ property.location }}
+              </span>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

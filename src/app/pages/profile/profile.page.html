@@ -1,0 +1,56 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="profile-toolbar">
+    <ion-title class="profile-header-title">My Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="profile-content">
+
+  <!-- Avatar Section -->
+  <div class="profile-avatar-section">
+    <div class="avatar-circle">
+      <!-- Place user avatar at assets/images/user-avatar.png -->
+      <img src="assets/images/user-avatar.png" alt="User Avatar" class="avatar-img" />
+    </div>
+    <p class="welcome-text">
+      Welcome, <span class="username">Albert Marcojos</span>
+    </p>
+    <p class="verified-text">Verified Member</p>
+  </div>
+
+  <!-- Menu Items -->
+  <ion-list class="menu-list" lines="none">
+    <ion-item
+      *ngFor="let item of menuItems"
+      class="menu-item"
+      button="true"
+      detail="false">
+      <div slot="start" class="menu-icon-wrap">
+        <ion-icon [name]="item.icon" class="menu-icon"></ion-icon>
+      </div>
+      <ion-label class="menu-label">
+        <span class="menu-item-text">{{ item.label }}</span>
+        <span *ngIf="item.subtitle" class="menu-item-subtitle">{{ item.subtitle }}</span>
+      </ion-label>
+      <ion-icon name="chevron-forward-outline" slot="end" class="chevron-icon"></ion-icon>
+    </ion-item>
+  </ion-list>
+
+  <!-- Verified Details Section -->
+  <div class="verified-section">
+    <p class="verified-section-title">My Verified Details</p>
+    <div class="detail-row">
+      <span class="detail-label">Phone</span>
+      <span class="detail-value">••••••••••</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Email</span>
+      <span class="detail-value">••••••••••</span>
+    </div>
+    <div class="detail-row">
+      <ion-icon name="location-outline" class="location-icon"></ion-icon>
+      <span class="detail-value location-text">Davao City, Philippines</span>
+    </div>
+  </div>
+
+</ion-content>

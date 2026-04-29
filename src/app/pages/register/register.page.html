@@ -1,0 +1,114 @@
+<ion-content class="register-content">
+
+  <!-- Top Green Banner -->
+  <div class="register-banner">
+    <div class="logo-wrap">
+      <!-- Place your logo at assets/images/logo-white.png -->
+      <img src="assets/images/logo-white.png" alt="RentSphere Logo" class="logo-img" />
+    </div>
+    <h1 class="app-name">RentSphere</h1>
+    <p class="app-tagline">Create your free account</p>
+  </div>
+
+  <!-- Register Form Card -->
+  <div class="register-card">
+
+    <h2 class="form-title">Get Started</h2>
+    <p class="form-subtitle">Fill in your details to create an account</p>
+
+    <!-- Full Name -->
+    <div class="input-group">
+      <label class="input-label">Full Name</label>
+      <div class="input-wrap">
+        <ion-icon name="person-outline" class="input-icon"></ion-icon>
+        <ion-input
+          type="text"
+          placeholder="Enter your full name"
+          [(ngModel)]="fullName"
+          class="rs-input">
+        </ion-input>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="input-group">
+      <label class="input-label">Email Address</label>
+      <div class="input-wrap">
+        <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+        <ion-input
+          type="email"
+          placeholder="Enter your email"
+          [(ngModel)]="email"
+          class="rs-input">
+        </ion-input>
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="input-group">
+      <label class="input-label">Phone Number</label>
+      <div class="input-wrap">
+        <ion-icon name="call-outline" class="input-icon"></ion-icon>
+        <ion-input
+          type="tel"
+          placeholder="Enter your phone number"
+          [(ngModel)]="phone"
+          class="rs-input">
+        </ion-input>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="input-group">
+      <label class="input-label">Password</label>
+      <div class="input-wrap">
+        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+        <ion-input
+          type="password"
+          placeholder="Create a password"
+          [(ngModel)]="password"
+          class="rs-input">
+          <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+        </ion-input>
+      </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="input-group">
+      <label class="input-label">Confirm Password</label>
+      <div class="input-wrap">
+        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+        <ion-input
+          type="password"
+          placeholder="Repeat your password"
+          [(ngModel)]="confirmPassword"
+          class="rs-input">
+          <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+        </ion-input>
+      </div>
+    </div>
+
+    <!-- Terms Note -->
+    <p class="terms-text">
+      By signing up, you agree to our
+      <span class="terms-link">Terms of Service</span> and
+      <span class="terms-link">Privacy Policy</span>.
+    </p>
+
+    <!-- Register Button -->
+    <ion-button
+      expand="block"
+      class="register-btn"
+      (click)="onRegister()">
+      Create Account
+    </ion-button>
+
+    <!-- Login Link -->
+    <div class="login-wrap">
+      <span class="login-text">Already have an account? </span>
+      <span class="login-link" (click)="goToLogin()">Sign In</span>
+    </div>
+
+  </div>
+
+</ion-content>
